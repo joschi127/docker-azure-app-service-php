@@ -36,17 +36,23 @@ buildnumber=$(date -u +"%Y%m%d_%H%M")
 #    -t joschi127/azure-app-service-php:7.4-apache_latest \
 #    7.4-apache
 
-docker pull php:8.1-apache
-docker build $NO_CACHE_PARAM -q \
-    -t joschi127/azure-app-service-php:8.1-apache_"$buildnumber" \
-    -t joschi127/azure-app-service-php:8.1-apache_latest \
-    8.1-apache
+#docker pull php:8.1-apache
+#docker build $NO_CACHE_PARAM -q \
+#    -t joschi127/azure-app-service-php:8.1-apache_"$buildnumber" \
+#    -t joschi127/azure-app-service-php:8.1-apache_latest \
+#    8.1-apache
 
 docker pull php:8.2-apache
 docker build $NO_CACHE_PARAM -q \
     -t joschi127/azure-app-service-php:8.2-apache_"$buildnumber" \
     -t joschi127/azure-app-service-php:8.2-apache_latest \
     8.2-apache
+
+docker pull php:8.3-apache
+docker build $NO_CACHE_PARAM -q \
+    -t joschi127/azure-app-service-php:8.3-apache_"$buildnumber" \
+    -t joschi127/azure-app-service-php:8.3-apache_latest \
+    8.3-apache
 
 docker pull php:8.4-apache
 docker build $NO_CACHE_PARAM -q \
@@ -63,10 +69,12 @@ docker build $NO_CACHE_PARAM -q \
 #docker push joschi127/azure-app-service-php:7.3-apache_latest
 #docker push joschi127/azure-app-service-php:7.4-apache_"$buildnumber"
 #docker push joschi127/azure-app-service-php:7.4-apache_latest
-docker push joschi127/azure-app-service-php:8.1-apache_"$buildnumber"
-docker push joschi127/azure-app-service-php:8.1-apache_latest
+#docker push joschi127/azure-app-service-php:8.1-apache_"$buildnumber"
+#docker push joschi127/azure-app-service-php:8.1-apache_latest
 docker push joschi127/azure-app-service-php:8.2-apache_"$buildnumber"
 docker push joschi127/azure-app-service-php:8.2-apache_latest
+docker push joschi127/azure-app-service-php:8.3-apache_"$buildnumber"
+docker push joschi127/azure-app-service-php:8.3-apache_latest
 docker push joschi127/azure-app-service-php:8.4-apache_"$buildnumber"
 docker push joschi127/azure-app-service-php:8.4-apache_latest
 docker push joschi127/azure-app-service-php:latest_"$buildnumber"
