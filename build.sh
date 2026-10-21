@@ -81,9 +81,9 @@ docker push joschi127/azure-app-service-php:latest_"$buildnumber"
 docker push joschi127/azure-app-service-php:latest
 
 # remove old local images, if they are not used
-for old_image_id in $(docker images | grep joschi127/azure-app-service-php | grep -v _latest | grep -v _$buildnumber | awk '{print $3}')
+for old_image in $(docker images --format '{{.Repository}}:{{.Tag}}' | grep '^joschi127/azure-app-service-php:' | grep -v -e '_latest$' -e ':latest$' -e "_$buildnumber\$")
 do
-    docker rmi $old_image_id || echo "Keeping image $old_image_id, seems to be still in use"
+    docker rmi "$old_image" || echo "Keeping image $old_image, seems to be still in use"
 done
 
 # final success message
