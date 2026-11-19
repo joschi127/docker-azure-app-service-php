@@ -58,14 +58,14 @@ docker pull php:8.4-apache
 docker build $NO_CACHE_PARAM -q \
     -t joschi127/azure-app-service-php:8.4-apache_"$buildnumber" \
     -t joschi127/azure-app-service-php:8.4-apache_latest \
-    -t joschi127/azure-app-service-php:latest_"$buildnumber" \
-    -t joschi127/azure-app-service-php:latest \
     8.4-apache
 
 docker pull php:8.5-apache
 docker build $NO_CACHE_PARAM -q \
     -t joschi127/azure-app-service-php:8.5-apache_"$buildnumber" \
     -t joschi127/azure-app-service-php:8.5-apache_latest \
+    -t joschi127/azure-app-service-php:latest_"$buildnumber" \
+    -t joschi127/azure-app-service-php:latest \
     8.5-apache
 
 # push images
