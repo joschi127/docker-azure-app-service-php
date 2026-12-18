@@ -1,3 +1,5 @@
+> **Moved, from now on no longer managed here.**
+
 Azure App Service PHP Docker Build
 ==================================
 
